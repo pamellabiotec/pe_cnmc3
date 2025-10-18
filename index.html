@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reino dos Elementos - RPG Educacional de Química</title>
+    
+    <!-- Meta Tags SEO -->
+    <meta name="description" content="Aventura RPG educacional para aprender Química: Petróleo, Polímeros e Radioatividade. Gamificação para 3º ano do Ensino Médio.">
+    <meta name="keywords" content="química, educação, RPG, polímeros, radioatividade, ensino médio, BNCC, gamificação">
+    <meta name="author" content="Prof.ª Pâmella A. Balcaçar">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pamellabiotec.github.io/produto-educacional-cnmc3/">
+    <meta property="og:title" content="Reino dos Elementos - RPG Educacional de Química">
+    <meta property="og:description" content="Aventura RPG educacional para aprender Química: Petróleo, Polímeros e Radioatividade">
+    <meta property="og:image" content="https://pamellabiotec.github.io/produto-educacional-cnmc3/assets/images/og-image.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://pamellabiotec.github.io/produto-educacional-cnmc3/">
+    <meta property="twitter:title" content="Reino dos Elementos - RPG Educacional de Química">
+    <meta property="twitter:description" content="Aventura RPG educacional para aprender Química: Petróleo, Polímeros e Radioatividade">
+    <meta property="twitter:image" content="https://pamellabiotec.github.io/produto-educacional-cnmc3/assets/images/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/icons/apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.json">
+    
+    <!-- CSS -->
+    <link rel="preload" href="./assets/css/main.css" as="style">
+    <link rel="stylesheet" href="./assets/css/main.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link rel="stylesheet" href="./assets/css/accessibility.css">
+    
+    <!-- External CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</head>
+<body>
+    <!-- Skip to Content -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <img src="./assets/images/logo-reino-elementos.png" alt="Reino dos Elementos">
+            </div>
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+            </div>
+            <div class="loading-text">
+                <h2>Inicializando Reino dos Elementos...</h2>
+                <p>Preparando sua aventura científica</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" role="navigation" aria-label="Menu principal">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="gameEngine.navigateTo('intro')">
+                <img src="./assets/images/logo-reino-elementos.png" alt="Reino dos Elementos" height="40">
+                <span class="ms-2">Reino dos Elementos</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="gameEngine.navigateTo('intro')" aria-current="page">
+                            <i class="fas fa-home" aria-hidden="true"></i> Início
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-book" aria-hidden="true"></i> Capítulos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.navigateTo('chapter1')">Ato I - A Pílula Vermelha</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.navigateTo('chapter2')">Ato II - Treinamento</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.navigateTo('chapter3')">Ato III - Missões</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.navigateTo('chapter4')">Ato IV - Batalha Final</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.navigateTo('epilogue')">Epílogo - Retorno</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="gameEngine.showProgress()">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i> Progresso
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="gameEngine.showHelp()">
+                            <i class="fas fa-question-circle" aria-hidden="true"></i> Ajuda
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Player Info -->
+                <div class="navbar-nav">
+                    <div class="nav-item dropdown" id="player-info" style="display: none;">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img id="player-avatar" src="" alt="Avatar" class="rounded-circle me-2" width="30" height="30">
+                            <span id="player-name">Jogador</span>
+                            <span class="badge bg-warning text-dark ms-2" id="player-xp">0 XP</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.showProfile()">
+                                <i class="fas fa-user" aria-hidden="true"></i> Perfil
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.showAchievements()">
+                                <i class="fas fa-trophy" aria-hidden="true"></i> Conquistas
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="gameEngine.resetProgress()">
+                                <i class="fas fa-redo" aria-hidden="true"></i> Reiniciar
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main id="main-content" class="main-content" role="main">
+        
+        <!-- Introduction Page -->
+        <div id="page-intro" class="game-page active" data-page="intro">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center min-vh-100">
+                        <div class="col-lg-6">
+                            <h1 class="hero-title">
+                                Bem-vindo ao <br>
+                                <span class="text-primary">Reino dos Elementos</span>
+                            </h1>
+                            <p class="hero-subtitle">
+                                Uma aventura RPG interativa para descobrir os segredos da Química
+                            </p>
+                            <p class="hero-description">
+                                Explore o fascinante mundo dos polímeros e da radioatividade através de uma narrativa envolvente 
+                                inspirada em Matrix. Faça escolhas, resolva desafios e torne-se um verdadeiro cientista!
+                            </p>
+                            
+                            <div class="hero-actions">
+                                <button class="btn btn-primary btn-lg me-3" onclick="gameEngine.startAdventure()">
+                                    <i class="fas fa-play" aria-hidden="true"></i> Iniciar Aventura
+                                </button>
+                                <button class="btn btn-outline-primary btn-lg" onclick="gameEngine.showTutorial()">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Como Jogar
+                                </button>
+                            </div>
+                            
+                            <div class="hero-stats mt-4">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="stat-item">
+                                            <i class="fas fa-clock text-primary"></i>
+                                            <span>4-6 aulas</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-item">
+                                            <i class="fas fa-users text-primary"></i>
+                                            <span>3º ano EM</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="stat-item">
+                                            <i class="fas fa-award text-primary"></i>
+                                            <span>BNCC</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="hero-visual">
+                                <img src="./assets/images/hero-character.png" alt="Personagem do Reino dos Elementos" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Character Creation -->
+        <div id="page-character-creation" class="game-page" data-page="character-creation">
+            <!-- Content will be loaded dynamically -->
+        </div>
+        
+        <!-- Game Chapters -->
+        <div id="page-chapter1" class="game-page" data-page="chapter1">
+            <!-- Ato I - A Pílula Vermelha -->
+        </div>
+        
+        <div id="page-chapter2" class="game-page" data-page="chapter2">
+            <!-- Ato II - Treinamento -->
+        </div>
+        
+        <div id="page-chapter3" class="game-page" data-page="chapter3">
+            <!-- Ato III - Missões -->
+        </div>
+        
+        <div id="page-chapter4" class="game-page" data-page="chapter4">
+            <!-- Ato IV - Batalha Final -->
+        </div>
+        
+        <div id="page-epilogue" class="game-page" data-page="epilogue">
+            <!-- Epílogo - Retorno -->
+        </div>
+        
+        <!-- Modal Container -->
+        <div id="modal-container"></div>
+        
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer bg-dark text-light py-4" role="contentinfo">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Reino dos Elementos</h5>
+                    <p class="mb-2">RPG Educacional de Química</p>
+                    <p class="mb-0">
+                        <i class="fas fa-user-graduate" aria-hidden="true"></i>
+                        Prof.ª Pâmella A. Balcaçar
+                        <a href="http://lattes.cnpq.br/1206643836491711" target="_blank" class="text-light ms-1" 
+                           aria-label="Currículo Lattes da professora">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                        </a>
+                    </p>
+                    <p class="mb-0">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        <a href="https://instagram.com/pamellabiotec" target="_blank" class="text-light">@pamellabiotec</a>
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Licenciamento</h6>
+                    <p class="mb-2">
+                        <i class="fab fa-creative-commons" aria-hidden="true"></i>
+                        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" class="text-light">
+                            CC BY-NC-SA 4.0
+                        </a>
+                    </p>
+                    <p class="mb-0">
+                        <small>Esta obra está licenciada sob Creative Commons Attribution-NonCommercial-ShareAlike 4.0</small>
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">
+                        <small>&copy; 2024 Reino dos Elementos - Desenvolvido com ❤️ para a educação brasileira</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <!-- Game Engine -->
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/utils/storage.js"></script>
+    <script src="./assets/js/utils/analytics.js"></script>
+    <script src="./assets/js/components/Navigation.js"></script>
+    <script src="./assets/js/components/Player.js"></script>
+    <script src="./assets/js/components/Quiz.js"></script>
+    <script src="./assets/js/components/Progress.js"></script>
+    <script src="./assets/js/main.js"></script>
+    
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+    
+</body>
+</html>

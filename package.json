@@ -1,0 +1,64 @@
+{
+  "name": "produto-educacional-cnmc3",
+  "version": "1.0.0",
+  "description": "Reino dos Elementos - RPG Educacional de Química para Ensino Médio",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --host=localhost --port=3000 --open=index.html",
+    "build": "npm run minify && npm run optimize",
+    "minify": "npm run minify-css && npm run minify-js",
+    "minify-css": "cleancss -o dist/assets/css/main.min.css src/assets/css/*.css",
+    "minify-js": "uglifyjs src/assets/js/*.js -o dist/assets/js/main.min.js",
+    "optimize": "npm run optimize-images && npm run generate-sitemap",
+    "optimize-images": "imagemin src/assets/images/* --out-dir=dist/assets/images",
+    "generate-sitemap": "node scripts/generate-sitemap.js",
+    "deploy": "npm run build && gh-pages -d dist",
+    "test": "jest",
+    "lint": "eslint src/**/*.js",
+    "setup": "npm install && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pamellabiotec/produto-educacional-cnmc3.git"
+  },
+  "keywords": [
+    "educação",
+    "química",
+    "rpg",
+    "gamificação",
+    "ensino-médio",
+    "h5p",
+    "polímeros",
+    "radioatividade",
+    "bncc"
+  ],
+  "author": {
+    "name": "Pâmella A. Balcaçar",
+    "email": "pamellabiotec@gmail.com",
+    "url": "http://lattes.cnpq.br/1206643836491711"
+  },
+  "license": "CC-BY-NC-SA-4.0",
+  "homepage": "https://pamellabiotec.github.io/produto-educacional-cnmc3/",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "clean-css-cli": "^5.6.2",
+    "uglify-js": "^3.17.4",
+    "imagemin-cli": "^7.0.0",
+    "gh-pages": "^4.0.0",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "imagemin": "^8.0.1",
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-pngquant": "^9.0.2"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

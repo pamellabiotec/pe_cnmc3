@@ -1,0 +1,73 @@
+name: Build and Deploy
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout 🛎️
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js 📦
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install Dependencies 🔧
+      run: npm ci
+
+    - name: Lint Code 🔍
+      run: npm run lint
+
+    - name: Run Tests 🧪
+      run: npm test
+
+    - name: Build Project 🏗️
+      run: npm run build
+
+    - name: Optimize Images 🖼️
+      run: npm run optimize-images
+
+    - name: Generate Sitemap 🗺️
+      run: npm run generate-sitemap
+
+    - name: Run Accessibility Tests ♿
+      run: npm run test:a11y
+
+    - name: Performance Audit ⚡
+      run: npm run audit:performance
+
+    - name: Deploy to GitHub Pages 🚀
+      uses: peaceiris/actions-gh-pages@v3
+      if: github.ref == 'refs/heads/main'
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./dist
+        cname: reino-elementos.pamellabiotec.com.br
+
+    - name: Deploy to Staging 🔧
+      uses: peaceiris/actions-gh-pages@v3
+      if: github.ref == 'refs/heads/develop'
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./dist
+        publish_branch: gh-pages-staging
+        destination_dir: staging
+
+    - name: Update Release Notes 📝
+      if: github.ref == 'refs/heads/main'
+      run: |
+        echo "Release deployed successfully!" >> $GITHUB_STEP_SUMMARY
+        echo "URL: https://pamellabiotec.github.io/produto-educacional-cnmc3/" >> $GITHUB_STEP_SUMMARY
+
+    - name: Notify Success 📢
+      if: success() && github.ref == 'refs/heads/main'
+      run: |
+        echo "🎉 Reino dos Elementos deployed successfully!"
+        echo "🌐 Live URL: https://pamellabiotec.github.io/produto-educacional-cnmc3/"
+        echo "📊 Performance score: $(cat ./performance-score.txt 2>/dev/null || echo 'N/A')"
